@@ -2,3 +2,5 @@
 /loamliving/*  https://shopzo.be/vikliving/:splat  301!
 /vikliving  https://shopzo.be/vikliving/  301!
 /vikliving/*  https://shopzo.be/vikliving/:splat  301!
+
+/preview/*  https://resplendent-starlight-932170.netlify.app/:splat  200
