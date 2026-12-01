@@ -90,9 +90,14 @@
   }
 
   // Conversies — alleen actief na toestemming
+  // Elke conversie gaat ook als event naar Google Analytics (generate_lead / click_email),
+  // zodat aanvragen als 'key event' in het weekrapport verschijnen.
+  var GA_EVENTS = { form: 'generate_lead', mail: 'click_email' };
   window.agvConversion = function (kind) {
+    if (!loaded || !window.gtag) { return; }
+    if (GA_EVENTS[kind]) { window.gtag('event', GA_EVENTS[kind], { method: kind === 'form' ? 'quote_form' : 'mailto' }); }
     var label = LABELS[kind];
-    if (!loaded || !window.gtag || !label || label.indexOf('VERVANG') === 0) { return; }
+    if (!label || label.indexOf('VERVANG') === 0) { return; }
     window.gtag('event', 'conversion', { send_to: AW_ID + '/' + label });
   };
 
