@@ -194,7 +194,8 @@ function closeAll(){ $$(".drawer.on,.modal.on").forEach(x=>x.classList.remove("o
 $("#scrim").addEventListener("click",closeAll);
 $$(".modal").forEach(m=>m.addEventListener("click",e=>{ if(e.target===m) closeAll(); }));
 document.addEventListener("click",e=>{ if(e.target.closest("[data-close]")) closeAll(); const o=e.target.closest("[data-open]"); if(o){ openProduct(o.dataset.open); } const a=e.target.closest("[data-add]"); if(a){ addCart(a.dataset.add,0); } });
-document.addEventListener("keydown",e=>{ if(e.key==="Escape") closeAll(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ closeAll(); const mp=document.getElementById("mpanel"); if(mp&&mp.classList.contains("open")){ mp.classList.remove("open"); document.getElementById("menuBtn").setAttribute("aria-expanded","false"); } } });
+document.addEventListener("click",e=>{ const mp=document.getElementById("mpanel"); if(mp&&mp.classList.contains("open")&&!mp.contains(e.target)&&!e.target.closest("#menuBtn")){ mp.classList.remove("open"); document.getElementById("menuBtn").setAttribute("aria-expanded","false"); } });
 $("#cartBtn").addEventListener("click",()=>{ closeAll(); renderCart(); openLayer("#cart"); });
 
 /* ---------- availability ---------- */

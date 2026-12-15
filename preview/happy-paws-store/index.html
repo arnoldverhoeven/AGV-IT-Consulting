@@ -127,7 +127,7 @@ nav.main > a.on::after,nav.main .dd > a.on::after{content:"";position:absolute;l
 .cartbtn .n{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:99px;background:var(--sun);color:var(--forest);font-size:12px;display:grid;place-items:center;padding:0 5px;border:2px solid var(--cream)}
 .menu-toggle{display:none}
 .mpanel{display:none}
-@media (max-width:1020px){
+@media all{
   nav.main{display:none}
   .menu-toggle{display:inline-flex}
   .actions{margin-left:auto}
@@ -139,6 +139,12 @@ nav.main > a.on::after,nav.main .dd > a.on::after{content:"";position:absolute;l
   .mpanel a.lite{background:var(--paper);color:var(--forest);border:1px solid var(--line);height:48px;font-size:16px}
   .mpanel a.lite span{color:var(--forest)}
   .mpanel a span{color:var(--sun)}
+}
+@media (min-width:761px){
+  .mpanel.open{left:auto;right:max(22px, calc((100vw - 1240px)/2 + 22px));top:calc(100% + 4px);width:370px;border:1px solid var(--line);border-radius:22px;padding:10px 16px 18px;background:var(--paper);box-shadow:0 24px 44px -22px rgba(31,58,46,.4)}
+  .mpanel a{height:50px;font-size:16px;border-radius:14px}
+  .mpanel a.lite{height:46px;font-size:15.5px}
+  .mbtn.menu-toggle{height:44px;padding:0 20px;font-size:15.5px}
 }
 @media (max-width:460px){ .brandlogo{height:31px} .logo .nm small{display:none} .logo .nm{font-size:16.5px;white-space:nowrap} .logo .mono{width:36px;height:36px;font-size:15px;border-radius:12px} .logo{gap:8px} .bar{gap:8px} .mbtn.menu-toggle{padding:0 12px;white-space:nowrap;font-size:14.5px} .cartbtn{width:42px} }
 
