@@ -4,6 +4,7 @@ Allow: /
 
 # Internal tools
 Disallow: /previews/
+Disallow: /preview/
 
 # Pitch mock-ups for real businesses: not meant to rank for those
 # businesses' names in Google. They stay reachable via direct links
